@@ -2049,6 +2049,9 @@ class Envs:
     # than the graph saves (e.g. DeepEP MoE workspace captured at full dispatch
     # capacity).
     SGLANG_DISABLE_DRAFT_EXTEND_CUDA_GRAPH = EnvBool(False)
+    # Experiment: run EAGLE draft prefill, decode, and extend eagerly while
+    # leaving the target model's CUDA graphs enabled.
+    SGLANG_TEST_DISABLE_EAGLE_DRAFT_CUDA_GRAPH = EnvBool(False)
 
     # ===================================================================
     # Multimodal processing

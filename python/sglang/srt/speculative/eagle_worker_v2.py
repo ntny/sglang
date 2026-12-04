@@ -369,7 +369,9 @@ class EagleDraftWorker(EagleDraftWorkerBase):
             speculative_moe_a2a_backend_context(),
         ):
             self.draft_worker.init_cuda_graphs(capture_decode_cuda_graph=False)
-            if check_cuda_graph_backend(Phase.PREFILL, Backend.BREAKABLE):
+            if envs.SGLANG_TEST_DISABLE_EAGLE_DRAFT_CUDA_GRAPH.get():
+                logger.info("EAGLE draft CUDA graphs disabled for testing")
+            elif check_cuda_graph_backend(Phase.PREFILL, Backend.BREAKABLE):
                 self.draft_runner.init_prefill_cuda_graph(force_for_draft_worker=True)
             self._capture_cuda_graphs()
 
@@ -559,6 +561,9 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         """Capture the draft worker's own cuda graphs (decode + draft-extend)."""
         self.cuda_graph_runner = None
         self.cuda_graph_runner_for_draft_extend = None
+
+        if envs.SGLANG_TEST_DISABLE_EAGLE_DRAFT_CUDA_GRAPH.get():
+            return
 
         if _is_cpu or check_cuda_graph_backend(Phase.DECODE, Backend.DISABLED):
             return
