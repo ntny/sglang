@@ -371,6 +371,8 @@ class EagleDraftWorker(EagleDraftWorkerBase):
             self.draft_worker.init_cuda_graphs(capture_decode_cuda_graph=False)
             if envs.SGLANG_TEST_DISABLE_EAGLE_DRAFT_CUDA_GRAPH.get():
                 logger.info("EAGLE draft CUDA graphs disabled for testing")
+            elif envs.SGLANG_TEST_DISABLE_EAGLE_DRAFT_PREFILL_CUDA_GRAPH.get():
+                logger.info("EAGLE draft prefill CUDA graph disabled for testing")
             elif check_cuda_graph_backend(Phase.PREFILL, Backend.BREAKABLE):
                 self.draft_runner.init_prefill_cuda_graph(force_for_draft_worker=True)
             self._capture_cuda_graphs()

@@ -2052,6 +2052,8 @@ class Envs:
     # Experiment: run EAGLE draft prefill, decode, and extend eagerly while
     # leaving the target model's CUDA graphs enabled.
     SGLANG_TEST_DISABLE_EAGLE_DRAFT_CUDA_GRAPH = EnvBool(False)
+    # Isolate EAGLE draft-prefill graph correctness without disabling draft decode.
+    SGLANG_TEST_DISABLE_EAGLE_DRAFT_PREFILL_CUDA_GRAPH = EnvBool(False)
 
     # ===================================================================
     # Multimodal processing
